@@ -1,0 +1,126 @@
+# =====================================================================
+#  PROJECT CONFIG  —  edit once per project. Shared by all agents
+#  (planner now, developer/tester later).
+#  Replace every <CHANGE_ME>. Delete optional lines you don't need.
+#
+#  SECURITY: never put passwords, tokens or keys in this file.
+#  Orgs are connected once with the SF CLI (`sf org login web --alias ...`);
+#  agents refer to them only by alias.
+# =====================================================================
+
+# ---------------------- 1. PROJECT (required) ------------------------
+project:
+  name: "<CHANGE_ME>"                 # e.g. "Acme CPQ Phase 2"
+  code: "<CHANGE_ME>"                 # short, no spaces; used for folders, e.g. ACME
+  client: "<CHANGE_ME>"
+  type: "enhancement"                 # implementation | enhancement | integration | migration | support-CR
+  description: "<CHANGE_ME>"          # 1-3 lines
+  start_date: ""                      # YYYY-MM-DD (optional)
+  target_go_live: ""                  # YYYY-MM-DD (optional)
+
+# ---------------------- 2. ORGS (required) ---------------------------
+# One entry per org, in promotion order. The LAST entry is production.
+#   alias        : the SF CLI alias you used when logging in (check with `sf org list`)
+#   purpose      : build | test | uat | staging | production
+#   agent_access : what AI agents may do in this org
+#                    none   – never touch it
+#                    read   – describe/query/retrieve only
+#                    deploy – read + deploy metadata + run Apex tests (sandboxes only)
+#   Production must be `none` or `read`. Humans do PROD deployments.
+orgs:
+  - name: "DEV"
+    alias: "<CHANGE_ME>"
+    type: "sandbox"                   # sandbox | scratch | production
+    purpose: "build"
+    agent_access: "deploy"
+  - name: "QA"
+    alias: ""
+    type: "sandbox"
+    purpose: "test"
+    agent_access: "deploy"
+  - name: "PROD"
+    alias: ""                         # leave empty if PROD is not connected in VS Code (safest)
+    type: "production"
+    purpose: "production"
+    agent_access: "none"
+
+# ---------------------- 3. BUILD & TEST SETUP ------------------------
+sfdx:
+  project_dir: "."                    # "." = this VS Code workspace is the SFDX project
+  source_path: "force-app/main/default"
+  api_version: "62.0"                 # match sourceApiVersion in sfdx-project.json
+  manifest_dir: "manifest"            # release package.xml files are saved here
+  build_org: "DEV"                 # DEV org: the developer agent deploys here and runs unit tests. Nothing else.
+  test_org: "QA"                   # org where the testing agent / QA runs the plan's test cases
+  test_level: "RunSpecifiedTests"     # RunSpecifiedTests | RunLocalTests
+  min_coverage: 85                    # % per Apex class
+  run_code_analyzer: true             # run `sf code-analyzer run` before marking a task done (if installed)
+
+# ---------------------- 4. ORG FACTS ---------------------------------
+salesforce:
+  edition: "Enterprise"               # Enterprise | Unlimited | Performance
+  clouds: ["Sales Cloud"]
+  managed_packages: []                # e.g. ["Salesforce CPQ (SBQQ)", "Nebula Logger"]
+  existing_org: true
+  trigger_framework: ""               # e.g. "one handler class per object: <Object>TriggerHandler"
+  logger: ""                          # e.g. "Nebula Logger (Logger.info / Logger.error)"
+  automation_bypass: ""               # e.g. "Custom Setting Bypass_Settings__c"
+
+features:
+  cpq: false
+  integrations: []                    # ONLY systems this project touches. Example:
+  #  - name: "SAP S/4HANA"
+  #    purpose: "Order sync"
+  #    named_credential: "SAP_NC"
+  #    direction: "outbound"          # inbound | outbound | bi-directional
+  #    middleware: "Direct"           # Direct | MuleSoft | Boomi | ...
+  data_migration: false
+  experience_cloud: false
+
+# ---------------------- 5. DELIVERY ----------------------------------
+delivery:
+  deployment_method: "<CHANGE_ME>"    # git_cicd | devops_center | sfdx_no_git | change_sets | hybrid
+  hybrid_notes: ""                    # only for hybrid
+  devops_tool: ""                     # only for git_cicd, e.g. Copado | Gearset | GitHub Actions
+  vcs: ""                             # only for git_cicd / devops_center
+  backup_approach: "SF CLI retrieve of the release package.xml from the target org before deploy"
+  component_tracker: ""               # needed when there is no Git, e.g. "Excel in SharePoint"
+  cpq_data_deploy_tool: ""            # only if features.cpq: Prodly | Gearset data | SFDMU | Data Loader
+  ticketing: "Jira"
+  release_window: ""                  # e.g. "Friday 19:00-21:00 IST"
+  sprint_length_weeks: 2
+
+estimation:
+  unit: "hours"                       # hours | story_points
+  contingency_percent: 15
+
+team:
+  roles: ["Project Manager", "Tech Lead", "Salesforce Developer", "QA Engineer", "Business Analyst", "Client Product Owner"]
+  named_people: {}                    # optional, e.g. { "Tech Lead": "Yash" }
+
+# ---------------------- 6. PATHS & AGENT BEHAVIOUR (planner, developer, tester) ---
+paths:
+  requirements_dir: "requirements/<CHANGE_ME>"   # write the real folder, e.g. requirements/ACME
+  output_dir: "plans"
+
+developer:
+  require_approved_plan: true         # plan Status must say "Approved" before building
+  tasks_per_run: 1                    # 1 = stop after each task so you can review; 0 = run all remaining
+  max_fix_attempts: 3                 # retries when a deploy or test fails
+  stop_on_failure: true
+  max_plan_age_days: 7                # re-check the org for changes on every task if the plan's org check is older than this
+
+tester:
+  require_build_complete: true        # build log must say "Complete, ready for testing" (or "Fixes deployed, ready for retest")
+  functional_tests_path: "force-app/test/default"   # tester's scenario test classes (not added to the release manifest)
+  deploy_build_to_test_org: true      # if test_org is a different org from build_org, deploy the build there before testing
+  max_fix_cycles: 3                   # test → fix → retest loops before a defect goes to a human
+
+planner:
+  check_org: ""                       # org NAME to check every plan against (default: sfdx.build_org); must be read or deploy
+  interactive_questions: true
+  output_language: "English"
+  extra_sections: []                  # optional: timeline | raci | hypercare | effort_breakdown
+  extra_instructions: |
+    # Project-specific rules for all agents, e.g.:
+    # - No QCP; pricing must be declarative.

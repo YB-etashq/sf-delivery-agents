@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(plans/**)",
+      "Edit(plans/**)",
+      "Write(manifest/**)",
+      "Bash(ls:*)",
+      "Bash(date:*)",
+      "Bash(sf org list:*)",
+      "Bash(sf org display:*)",
+      "Bash(sf sobject describe:*)",
+      "Bash(sf sobject list:*)",
+      "Bash(sf data query:*)",
+      "Bash(sf project retrieve start:*)",
+      "Bash(sf project retrieve preview:*)",
+      "Bash(sf project deploy preview:*)",
+      "Bash(sf project deploy report:*)",
+      "Bash(sf apex get test:*)",
+      "Bash(sf code-analyzer run:*)",
+      "WebSearch",
+      "WebFetch",
+      "Bash(sf apex run test:*)",
+      "Bash(sf package installed list:*)"
+    ],
+    "ask": [
+      "Write(force-app/**)",
+      "Edit(force-app/**)",
+      "Bash(sf project deploy start:*)",
+      "Bash(sf project deploy validate:*)"
+    ],
+    "deny": [
+      "Bash(sf project deploy quick:*)",
+      "Bash(sf project delete:*)",
+      "Bash(sf org delete:*)",
+      "Bash(sf org logout:*)",
+      "Bash(sf data delete:*)",
+      "Bash(sf data update:*)",
+      "Bash(sf data create:*)",
+      "Bash(sf data import:*)",
+      "Bash(sf data upsert:*)",
+      "Bash(sfdx force:source:deploy:*)",
+      "Bash(git push:*)",
+      "Bash(rm:*)",
+      "Read(**/.env)",
+      "Read(**/*.key)",
+      "Read(**/server.key)",
+      "Bash(sf apex run --file:*)",
+      "Bash(sf apex run -f:*)",
+      "Bash(sf apex run --target-org:*)",
+      "Bash(sf apex run -o:*)",
+      "Bash(sf project deploy start --pre-destructive-changes:*)",
+      "Bash(sf project deploy start --post-destructive-changes:*)"
+    ]
+  }
+}

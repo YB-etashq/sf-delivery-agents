@@ -1,0 +1,34 @@
+{
+  // VS Code USER tasks: available in every project via
+  // Ctrl+Shift+P → "Tasks: Run Task" → "Salesforce: Add AI Delivery Agents".
+  // Install: Ctrl+Shift+P → "Tasks: Open User Tasks" and paste the tasks below into "tasks".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Salesforce: Add AI Delivery Agents",
+      "detail": "Adds the planner, developer, tester and browser agents to this SFDX project and sets up project-config.yaml",
+      "type": "shell",
+      "command": "sf-agents init",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: Update AI Delivery Agents",
+      "detail": "Refreshes the agent files to the latest kit version (keeps your config and org learnings)",
+      "type": "shell",
+      "command": "sf-agents update",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: AI Delivery Agents Status",
+      "type": "shell",
+      "command": "sf-agents status",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}
