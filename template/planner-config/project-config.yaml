@@ -116,6 +116,15 @@ tester:
   deploy_build_to_test_org: true      # if test_org is a different org from build_org, deploy the build there before testing
   max_fix_cycles: 3                   # test → fix → retest loops before a defect goes to a human
 
+skills:                               # team skills in .claude/skills/<name>/SKILL.md (or ~/.claude/skills)
+  # Agents always look for skills and load the ones whose description fits the work.
+  # Use these lists only to FORCE or BLOCK specific skills (folder names):
+  always: []                          # loaded by every agent, e.g. ["company-apex-patterns"]
+  planner: []                         # extra skills always loaded by the planner
+  developer: []                       # e.g. ["trigger-framework", "lwc-conventions"]
+  tester: []                          # e.g. ["apex-test-data-factory"]
+  browser: []                         # e.g. ["salesforce-ui-navigation"]
+  never: []                           # skills agents must not load
 planner:
   check_org: ""                       # org NAME to check every plan against (default: sfdx.build_org); must be read or deploy
   interactive_questions: true

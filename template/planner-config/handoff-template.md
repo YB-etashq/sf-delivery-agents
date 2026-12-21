@@ -84,5 +84,6 @@ Write `<REQ-ID>_HO-01_result.md` in the same folder using the RESULT FORMAT belo
 
 ## Notes for the agent
 - <anything the agent asked to report, or should know>
+- Skills: <skill names used, or "none found">
 ```
 Report facts only: what was on screen. Don't judge pass or fail. The agent decides.

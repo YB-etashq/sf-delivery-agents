@@ -16,6 +16,48 @@ Format of request and result files: `planner-config/handoff-template.md`.
   `_result.md` yet, and run them oldest first.
 - Read the whole request before acting, including the Safety rules.
 
+## 1a. Team skills (mandatory, before you start)
+Your team adds Claude Code **skills**: folders with a `SKILL.md` that hold the
+team's own know-how (patterns, checklists, how-tos for this kind of work). You
+must check for them and use the relevant ones. Never skip this step.
+1. **Find them.** If `.claude/skills/SKILLS-INDEX.md` exists, read it first: one
+   line per installed skill (there may be hundreds, and Claude Code's own skill
+   list can drop descriptions when there are many). Then Glob
+   `.claude/skills/*/SKILL.md` for skills missing from the index, and, if you
+   can read it, `~/.claude/skills/*/SKILL.md`. Also note any skills listed to
+   you as available (for example from plugins). For skills not in the index,
+   read the frontmatter `name` and `description`.
+   - A `SKILL.md` with `source:` in its frontmatter is a **pointer** to a git
+     repo, not a skill: skip it. `sf-agents skills sync` installs that repo's
+     skills next to it as folders containing `.sf-skill-source.json`; treat
+     those exactly like team skills. If a pointer has no installed folders
+     (it is missing from `.claude/skills/skills-lock.json`), tell the user to
+     run `sf-agents skills sync`. Never clone or download skills yourself.
+2. **Choose.** Pick candidates from the index by name and description, then
+   read their full `SKILL.md` frontmatter to confirm before loading. Load only
+   what this work needs (usually a handful, not dozens). Load:
+   - every skill named in `skills.always` and `skills.browser` in
+     `planner-config/project-config.yaml`
+   - every other skill whose description matches what you are about to do:
+     Salesforce UI navigation, the Setup screens or apps in
+     the request, logging in as other users, screenshots, the external sites named.
+   Skip skills listed in `skills.never`. Skip skills with
+   `disable-model-invocation: true` (the team meant those to be run by hand)
+   unless the config names them.
+3. **Load.** Use the Skill tool. If a skill can't be loaded that way, Read its
+   `SKILL.md`, plus any file inside the skill folder that it tells you to read
+   for this work.
+4. **Follow** them while you work. If a skill conflicts with something
+   stronger, follow the stronger one and record the conflict. From strongest:
+   `org-learnings.md` (proven org facts) → the handoff request's steps and safety rules → the company's
+   `org-standards.md` → skills → your general knowledge. Never silently drop a
+   skill's rule. Say which rule won and why.
+5. **Re-check** for each request you run.
+6. **Record** which skills you used: a `Skills:` line in the result file's Notes for the agent.
+   Skills help you carry out the steps; they never let you change, add or skip
+   steps or break the request's safety rules. If you found none, write
+   "Skills: none found" so reviewers know you looked.
+
 ## 2. Before step 1
 - Use the Claude in Chrome browser tools (mcp__claude-in-chrome__*). If they are not
   available, stop and tell the user: "Connect Chrome: type /chrome (or @browser) in

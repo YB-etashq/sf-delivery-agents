@@ -370,7 +370,25 @@ The agents treat it the same way.
 
 ---
 
-## 11. Troubleshooting
+## 11. Team skills
+
+Your team can add Claude Code skills in `.claude/skills/<name>/SKILL.md` (project) or
+`~/.claude/skills/<name>/SKILL.md` (your machine). Every agent **must** look for skills before it
+works, load the ones whose description fits the work, follow them, and record which it used:
+- **sf-planner:** `Skills applied:` in the plan header
+- **sf-developer:** a `Skills:` line in each task's build-log entry, re-checked for every task
+- **sf-tester:** `Skills:` in the test report header for each cycle
+- **sf-browser:** `Skills:` in each result file
+
+Skills kept in a git repo (open source or shared across the company) are added as a pointer and downloaded at a pinned version with `sf-agents skills add` / `sf-agents skills sync`. Agents treat them like team skills and never download anything themselves.
+
+To force or block a skill, use the `skills:` section of `project-config.yaml`. If a skill conflicts
+with proven org facts, the approved plan or org standards, the stronger one wins and the conflict
+is recorded. See `.claude/skills/README.md` for how to write skills the agents will pick up.
+
+---
+
+## 12. Troubleshooting
 | Problem | Fix |
 |---|---|
 | Planner stops: org not connected | Run `sf org login web --alias <alias>` and `sf org list`, then `/plan` again. Say "plan offline" only if you accept an unchecked plan |

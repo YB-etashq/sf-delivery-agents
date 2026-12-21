@@ -1,0 +1,82 @@
+{
+  "_comment": "Skill presets for `sf-agents skills preset <name>`. All three share the pointer .claude/skills/sf-skills/; running another preset switches it. Edit this file in the agents repo to change what every project gets.",
+  "salesforce": {
+    "description": "Salesforce's official skills (forcedotcom/sf-skills): starter set of 28 for core platform development",
+    "source": "https://github.com/forcedotcom/sf-skills.git",
+    "ref": "1.75.0",
+    "path": "skills",
+    "prefix": "",
+    "include": [
+      "platform-apex-generate",
+      "platform-apex-test-generate",
+      "platform-apex-test-run",
+      "platform-apex-logs-debug",
+      "platform-custom-object-generate",
+      "platform-custom-field-generate",
+      "platform-validation-rule-generate",
+      "platform-permission-set-generate",
+      "platform-list-view-generate",
+      "platform-report-generate",
+      "platform-custom-report-type-generate",
+      "platform-custom-metadata-type-generate",
+      "platform-custom-setting-generate",
+      "platform-value-set-generate",
+      "platform-soql-query",
+      "platform-sharing-rules-generate",
+      "platform-sharing-owd-configure",
+      "platform-metadata-retrieve",
+      "platform-metadata-discovery-get",
+      "platform-docs-get",
+      "automation-flow-generate",
+      "experience-lwc-generate",
+      "experience-lwc-security-validate",
+      "experience-lwc-base-components-integrate",
+      "integration-connectivity-generate",
+      "integration-eventing-cdc-configure",
+      "integration-eventing-subscription-configure",
+      "dx-code-analyzer-run"
+    ],
+    "pointer": "sf-skills",
+    "exclude": [],
+    "skip_broad": true
+  },
+  "salesforce-core": {
+    "pointer": "sf-skills",
+    "description": "Salesforce's official skills (forcedotcom/sf-skills): every core platform, Flow, LWC, integration and Code Analyzer skill",
+    "source": "https://github.com/forcedotcom/sf-skills.git",
+    "ref": "1.75.0",
+    "path": "skills",
+    "prefix": "",
+    "include": [
+      "platform-*",
+      "automation-flow-*",
+      "experience-lwc-*",
+      "experience-lds-*",
+      "integration-*",
+      "dx-code-analyzer-*",
+      "dx-apexguru-*",
+      "design-systems-slds-*",
+      "external-diagram-*"
+    ],
+    "exclude": [
+      "platform-trial-org-create",
+      "platform-datamask-run",
+      "platform-dsar-policy-manage",
+      "platform-trust-archive-manage"
+    ],
+    "skip_broad": true
+  },
+  "salesforce-all": {
+    "pointer": "sf-skills",
+    "description": "Salesforce's official skills (forcedotcom/sf-skills): ALL skills for every cloud, except ones that grant themselves shell/deploy access",
+    "source": "https://github.com/forcedotcom/sf-skills.git",
+    "ref": "1.75.0",
+    "path": "skills",
+    "prefix": "",
+    "include": [
+      "*"
+    ],
+    "exclude": [],
+    "skip_broad": true
+  }
+}

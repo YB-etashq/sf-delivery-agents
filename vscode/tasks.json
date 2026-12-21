@@ -1,33 +1,153 @@
 {
-  // VS Code USER tasks: available in every project via
-  // Ctrl+Shift+P → "Tasks: Run Task" → "Salesforce: Add AI Delivery Agents".
-  // Install: Ctrl+Shift+P → "Tasks: Open User Tasks" and paste the tasks below into "tasks".
+  // VS Code USER tasks for the Salesforce AI delivery agents.
+  // Easiest: run "sf-agents setup-vscode" once and these are added for you.
+  // By hand: Ctrl+Shift+P → "Tasks: Open User Tasks" and copy the tasks below into "tasks".
+
+  
   "version": "2.0.0",
   "tasks": [
     {
       "label": "Salesforce: Add AI Delivery Agents",
-      "detail": "Adds the planner, developer, tester and browser agents to this SFDX project and sets up project-config.yaml",
+      "detail": "Step 1 after creating a project: adds the planner, developer, tester and browser agents and sets up project-config.yaml",
       "type": "shell",
       "command": "sf-agents init",
-      "options": { "cwd": "${workspaceFolder}" },
-      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: Retrieve Org Metadata",
+      "detail": "Downloads the build org's metadata into force-app so the agents can read your org",
+      "type": "shell",
+      "command": "sf-agents retrieve",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: Add Salesforce Skills (sf-skills)",
+      "detail": "Installs a starter set of 28 core Salesforce skills (forcedotcom/sf-skills), pinned to a tested version",
+      "type": "shell",
+      "command": "sf-agents skills preset salesforce",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: Add Core Salesforce Skills (sf-skills)",
+      "detail": "Installs every platform, Flow, LWC, integration and Code Analyzer skill (skips risky ones)",
+      "type": "shell",
+      "command": "sf-agents skills preset salesforce-core",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: Add ALL Salesforce Skills (sf-skills)",
+      "detail": "Installs every skill in forcedotcom/sf-skills for all clouds, except ones that grant themselves shell/deploy access",
+      "type": "shell",
+      "command": "sf-agents skills preset salesforce-all",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: Show Available Skills",
+      "detail": "Lists every skill in the skills repo, marking installed and risky ones (nothing is installed)",
+      "type": "shell",
+      "command": "sf-agents skills available",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Salesforce: Sync Skills from Git",
+      "detail": "Re-installs skills after you edit a pointer's include list or version",
+      "type": "shell",
+      "command": "sf-agents skills sync",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
       "problemMatcher": []
     },
     {
       "label": "Salesforce: Update AI Delivery Agents",
-      "detail": "Refreshes the agent files to the latest kit version (keeps your config and org learnings)",
+      "detail": "Refreshes the agent files to the latest kit version (keeps your config, learnings and skills)",
       "type": "shell",
       "command": "sf-agents update",
-      "options": { "cwd": "${workspaceFolder}" },
-      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
       "problemMatcher": []
     },
     {
       "label": "Salesforce: AI Delivery Agents Status",
+      "detail": "Shows what is installed in this project and which skills it has",
       "type": "shell",
       "command": "sf-agents status",
-      "options": { "cwd": "${workspaceFolder}" },
-      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
       "problemMatcher": []
     }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "sf-delivery-agents",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "Adds the Salesforce AI delivery agents (planner, developer, tester, browser) for Claude Code to an SFDX project",
   "bin": {
     "sf-agents": "bin/sf-agents.js"
@@ -8,7 +8,8 @@
   "files": [
     "bin",
     "template",
-    "vscode"
+    "vscode",
+    "presets"
   ],
   "engines": {
     "node": ">=18"

@@ -3,6 +3,7 @@
 **Project:** <code> · **Date:** YYYY-MM-DD · **Status:** Draft – awaiting review <!-- reviewer changes to: Approved --> · **Source:** <requirement file>
 **Deploy method:** <deployment_method> · **Effort:** <total> <unit> (incl. <x>% contingency) · **Duration:** ~<n> sprints
 **Org checked:** <org name> (<alias>) on YYYY-MM-DD HH:MM <!-- or "NO, offline plan" -->
+**Skills applied:** <skill names, or "none found">
 
 ---
 

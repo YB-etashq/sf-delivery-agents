@@ -1,5 +1,7 @@
 # sf-delivery-agents: add the AI delivery agents to any Salesforce project
 
+**Step-by-step setup (Command Palette flow): see [SETUP-GUIDE.md](SETUP-GUIDE.md).**
+
 One command adds the planner, developer, tester and browser agents for Claude Code to an
 SFDX project and sets up its `project-config.yaml`. No more copying files by hand.
 
@@ -27,9 +29,7 @@ sf-agents help
 ```
 (From a local copy instead: `npm install -g ./sf-delivery-agents`)
 
-**b) Add it to the VS Code Command Palette.** Do this once; it then works in every project.
-1. `Ctrl+Shift+P` → **Tasks: Open User Tasks** (pick "Others" if asked for a template).
-2. Copy the three tasks from `vscode/tasks.json` into the `"tasks": [ ... ]` list and save.
+**b) Add it to the VS Code Command Palette.** Run `sf-agents setup-vscode` once; the seven Salesforce tasks then work in every project.
 
 **c) Optional keyboard shortcut.** `Ctrl+Shift+P` → **Preferences: Open Keyboard Shortcuts (JSON)**, add:
 ```json
@@ -68,6 +68,7 @@ The same works for an **existing** project: open it and run the task.
 | `planner-config/org-learnings.md` | verified org facts | **never touched** |
 | `planner-config/org-standards.md` | company rules | kept; replaced only with `--standards` |
 | `requirements/<CODE>/`, `plans/`, `manifest/` | folders | kept |
+| `.claude/skills/` | your team's skills (+ a README on writing them) | **never touched**: your skills are yours |
 | `.gitignore`, `.forceignore` | adds `.sf-planner-tmp/`, `.sf-tester-tmp/` | adds only what's missing |
 | `.claude/sf-agents-version` | installed kit version | updated |
 
@@ -80,12 +81,29 @@ Then in each project: `Ctrl+Shift+P` → **Tasks: Run Task** → **Salesforce: U
 (or `sf-agents update`). Start a new Claude Code conversation afterwards.
 Use **Salesforce: AI Delivery Agents Status** (`sf-agents status`) to see which version a project has.
 
+## 5b. Team skills
+
+Add skills to a project's `.claude/skills/<name>/SKILL.md` (or `~/.claude/skills/` for all your
+projects). All agents check for skills before they work and load the ones that fit. Details are in
+`.claude/skills/README.md`, which the installer adds. To share a skill with every new project,
+add it to the kit under `template/.claude/skills/<name>/` and list its file in `PROJECT_OWNED` in
+`bin/sf-agents.js`; it's then copied once and never overwritten.
+
+**Skills from git repos:** `sf-agents skills add <git-url> --ref <tag> --path <folder> [--include a,b] [--prefix none]` adds a
+pointer and installs that repo's skills; `sf-agents skills sync` refreshes them after you change
+`ref:`; `sf-agents skills` lists everything. Details are in `.claude/skills/README.md`.
+
 ## 6. Command reference
 
 ```
 sf-agents init      add the agents and set up project-config.yaml
 sf-agents update    refresh agent files (keeps your config and learnings)
 sf-agents status    show what is installed and the version
+sf-agents setup-vscode   add the Salesforce tasks to the VS Code Command Palette (once per machine)
+sf-agents retrieve  download the build org's metadata into force-app
+sf-agents skills preset salesforce|salesforce-core|salesforce-all   install/switch Salesforce skill sets (presets/skills.json)
+sf-agents skills available [--filter word]   list every skill in a pointer's repo
+sf-agents skills [add <git-url> | sync [name]]   list / add / sync skills kept in git repos
 
 --yes                 accept defaults, ask nothing (e.g. for scripts)
 --force               run outside an SFDX project

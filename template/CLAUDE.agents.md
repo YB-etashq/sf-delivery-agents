@@ -21,6 +21,7 @@ Browser work: the developer or tester writes `plans/<CODE>/handoffs/<REQ>_HO-xx_
 Files per requirement, all in `plans/<CODE>/`: `*_plan.md` (planner), `*_build-log.md` (developer), `*_test-report.md` (tester; the developer edits only a defect's Status and Fix fields).
 
 Rules for every agent here:
+- Team skills: every agent checks `.claude/skills/` (and `~/.claude/skills/`) before working, loads the skills that fit the work (plus any forced in `skills:` in project-config), follows them, and records which it used. Proven org facts, the approved plan and org standards win over a skill if they conflict; the conflict is recorded.
 - The org is the truth, not local files: the planner checks the live org before every plan (`Org checked:` in the plan header), and the developer re-checks for changes since then before building.
 - Project facts: `planner-config/project-config.yaml`; company rules: `planner-config/org-standards.md`; verified org behaviour: `planner-config/org-learnings.md` (all agents read it; developer and tester add proven facts with evidence).
 - Orgs are used only via their SF CLI alias and only as `agent_access` allows. Never production.
